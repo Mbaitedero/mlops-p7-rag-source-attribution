@@ -1,0 +1,90 @@
+schema: '2.0'
+stages:
+  experiments:
+    cmd: python -m ragattr.run_all
+    deps:
+    - path: data/corpus/faq.jsonl
+      hash: md5
+      md5: d08763643b4cfb24d96a12e7121ae929
+      size: 27253
+    - path: data/questions/out_of_scope.jsonl
+      hash: md5
+      md5: 57a65a69feac242b466680b867ffe398
+      size: 1155
+    - path: data/questions/questions.jsonl
+      hash: md5
+      md5: af10d106fef184ee817cd8387d1a6b8b
+      size: 11598
+    - path: src/ragattr
+      hash: md5
+      md5: 087b7e27a81579b326a5fa400d5fcfe3.dir
+      size: 171640
+      nfiles: 45
+    params:
+      params.yaml:
+        attribution:
+          utility: sim_ref
+          mc_permutations:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          kernel_budgets:
+          - 8
+          - 16
+          - 32
+          - 64
+          - 128
+          repeats: 5
+          contrib_shares:
+          - 0.1
+          - 0.2
+          - 0.3
+        detection:
+          utility: sim_full
+          correct_threshold: 0.7
+        embedding:
+          model: sentence-transformers/all-MiniLM-L6-v2
+          local_dir: models/all-MiniLM-L6-v2
+        generator:
+          min_sentence_score: 0.47
+          relative_margin: 0.1
+          blend_floor: 0.3
+          max_sentences: 2
+          dedup_threshold: 0.93
+          cite_top: 3
+        retrieval:
+          k: 8
+          k_fidelity:
+          - 4
+          - 6
+          - 8
+        seed: 42
+    outs:
+    - path: reports/figures
+      hash: md5
+      md5: f6d4cbb0f87ad2db3e8b9fa5de533700.dir
+      size: 245786
+      nfiles: 5
+    - path: reports/results/attributions.json
+      hash: md5
+      md5: 51f8528d9642f5fd587b78d0ea0efceb
+      size: 372661
+    - path: reports/results/citations_summary.json
+      hash: md5
+      md5: 1dad2af3b867f8c9d784c32d4b6fd95b
+      size: 1534
+    - path: reports/results/detection_summary.json
+      hash: md5
+      md5: e4b24c46a6f160f4cc920a972bf3d4c1
+      size: 4434
+    - path: reports/results/fidelity_raw.csv
+      hash: md5
+      md5: b684848e9b3ff2a98ab16338e3181dab
+      size: 674451
+    - path: reports/results/fidelity_summary.csv
+      hash: md5
+      md5: d57cf69e7a73145fb8c012628909046f
+      size: 2971
